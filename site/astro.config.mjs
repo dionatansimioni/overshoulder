@@ -5,8 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://dionatansimioni.github.io',
-  base: '/overshoulder',
+  // Domínio próprio no GitHub Pages: o site fica na raiz, sem prefixo
+  site: 'https://overshoulder.dionatansimioni.com.br',
   trailingSlash: 'always',
   vite: { plugins: [tailwindcss()] },
   integrations: [

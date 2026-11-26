@@ -45,4 +45,7 @@ if [ $# -eq 0 ]; then
   docker rm -f overshoulder-test-livekit >/dev/null 2>&1 || true
   ./scripts/test-image.sh
   ./scripts/test-installer.sh
+  # Site: compila e confere se nenhum link ou arquivo do que foi gerado está quebrado
+  ./site/build.sh run build
+  ./site/build.sh run check-links
 fi

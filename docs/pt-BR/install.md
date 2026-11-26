@@ -42,11 +42,19 @@ O instalador e o comando `overshoulder` falam português quando o idioma do sist
 
 Não use `curl … | sudo bash`: em alguns sistemas, como o Ubuntu 25.10, o instalador lido pelo cano não recebe o que você digita, nem o CTRL+C.
 
-## Hostinger (um clique)
+## Hostinger
 
-[![Deploy on Hostinger](https://assets.hostinger.com/vps/deploy.svg)](https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/dionatansimioni/overshoulder/main/deploy/hostinger/compose.yml)
+[![Deploy on Hostinger](https://assets.hostinger.com/vps/deploy.svg)](https://hostinger.com.br/diolinux)
 
-O botão abre a compra da Hostinger com o Compose do Overshoulder ([deploy/hostinger/compose.yml](../../deploy/hostinger/compose.yml)). Depois da compra, o Docker Manager da VPS abre com ele, pronto para subir.
+O botão é o nosso link de afiliado (recebemos uma comissão) e abre os planos de VPS da Hostinger. Depois:
+
+1. Compre uma VPS e escolha um modelo com Docker.
+2. No painel da VPS, abra **Docker Manager** › **Compose** › **Compose from URL**.
+3. Cole o endereço do Compose do Overshoulder ([deploy/hostinger/compose.yml](../../deploy/hostinger/compose.yml)), dê um nome ao projeto e clique em **Deploy**:
+
+```
+https://raw.githubusercontent.com/dionatansimioni/overshoulder/main/deploy/hostinger/compose.yml
+```
 
 - **Não precisa de domínio para começar:** com `DOMAIN` vazio, o servidor descobre o próprio IP público e pede o certificado HTTPS para ele. Abra `https://<IP da VPS>/setup`.
 - **Código de configuração:** nos logs do projeto no Docker Manager, na linha com `setupCode`.

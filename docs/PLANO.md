@@ -178,7 +178,7 @@ Empresas deixam de ser o foco (mercado concorrido), mas a segurança continua nu
 - ✅ Rotas em inglês (`/setup`, `/account`, `/invite`, `/signup`, `/reset`, `/new-password`, `/mobile`); as antigas respondem 301.
 - ✅ Guias em inglês em `docs/`, português em `docs/pt-BR/` (mesmos nomes de arquivo).
 - ✅ Logo novo (opção "E": pessoa de costas com headset olhando a tela).
-- ✅ Site em https://dionatansimioni.github.io/overshoulder/ (`site/`, fluxo `site.yml`). Exige o repositório público (GitHub Pages em repositório privado depende de plano pago).
+- ✅ Site em https://overshoulder.dionatansimioni.com.br/ (`site/`, fluxo `site.yml`). Exige o repositório público (GitHub Pages em repositório privado depende de plano pago).
 - ✅ Fim da sala: anfitrião e quem tem conta voltam ao início; quem assiste vê "A live acabou".
 - ✅ Modo proxy redireciona `http://` para `https://` (o Coolify atende os dois).
 - ✅ Redesign do app no estilo shadcn (JS puro); `scripts/screenshots.sh` tira capturas das telas.
@@ -408,7 +408,7 @@ Cada etapa termina com algo funcionando e testado, na ordem abaixo. As regras de
 - Documentar essa consulta e permitir desligá-la, por privacidade.
 
 ### 10. Hostinger e documentação
-- Botão: `https://www.hostinger.com/docker-hosting?compose_url=<URL raw do compose>`. Não precisa de aprovação.
+- Botão (decidido em 26/11/2026): aponta para o link de afiliado (https://hostinger.com.br/diolinux), com aviso de comissão. O redirecionamento não leva o `compose_url`, então não há mais deploy de um clique: o guia ensina **Compose from URL** no Docker Manager. Para ter os dois, seria preciso um código `REFERRALCODE` no endereço oficial do botão (`https://www.hostinger.com/docker-hosting?compose_url=<URL raw do compose>&REFERRALCODE=<código>`).
   - A verificar na prática: se o Docker Manager aceita `network_mode: host` e as portas UDP, e como fica o firewall do hPanel.
 - Catálogo oficial da Hostinger: não há processo público, só contato direto. Outros marketplaces ficam para depois: DigitalOcean exige parceria e snapshot via Packer; Coolify exige mais de 1.000 estrelas.
 - README com os três caminhos, portas, cálculo de banda, modo proxy, atualização e backup (é só o volume `data`).

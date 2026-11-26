@@ -83,7 +83,7 @@ describe('servidor privado (cadastro só por convite)', () => {
       await page.waitForSelector('#private-view:not([hidden])');
       assert.equal(await page.locator('#login-form:visible, #username:visible, #password:visible').count(), 0, 'nenhum campo de login');
       assert.match(await page.textContent('#private-view'), /Servidor privado/);
-      assert.match(await page.getAttribute('#own-server', 'href'), /^https:\/\/dionatansimioni\.github\.io\/overshoulder\//);
+      assert.match(await page.getAttribute('#own-server', 'href'), /^https:\/\/overshoulder\.dionatansimioni\.com\.br\//);
       assert.ok(await page.isHidden('#signup-link'));
 
       // Quem tem conta entra por /login, e depois volta para a página inicial

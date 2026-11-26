@@ -106,7 +106,7 @@ if (!state.setupDone) {
   showSignedIn(state.user);
 } else if (state.signup === 'invite' && !loginPage && !ssoError) {
   // Servidor particular: nada de formulário na página inicial (menos tentativas de senha e de cadastro)
-  $('own-server').href = `https://dionatansimioni.github.io/overshoulder/${lang === 'pt-BR' ? 'pt-br/' : ''}`;
+  $('own-server').href = `https://overshoulder.dionatansimioni.com.br/${lang === 'pt-BR' ? 'pt-br/' : ''}`;
   $('private-view').hidden = false;
 } else {
   $('login-view').hidden = false;

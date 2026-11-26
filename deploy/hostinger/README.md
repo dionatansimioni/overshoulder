@@ -5,10 +5,14 @@ Material for the "Deploy on Hostinger" button and for a listing in Hostinger's a
 ## Button
 
 ```markdown
-[![Deploy on Hostinger](https://assets.hostinger.com/vps/deploy.svg)](https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/dionatansimioni/overshoulder/main/deploy/hostinger/compose.yml)
+[![Deploy on Hostinger](https://assets.hostinger.com/vps/deploy.svg)](https://hostinger.com.br/diolinux)
 ```
 
-Hostinger's docs also accept `&REFERRALCODE=<code>` at the end of the link (discount for the buyer, cashback for whoever owns the code).
+The button is our [affiliate link](https://hostinger.com.br/diolinux) (we earn a commission). It doesn't carry the Compose file: after buying the VPS, create the project in Docker Manager with **Compose from URL** and this address:
+
+```
+https://raw.githubusercontent.com/dionatansimioni/overshoulder/main/deploy/hostinger/compose.yml
+```
 
 ## Listing details
 
@@ -21,7 +25,7 @@ Hostinger's docs also accept `&REFERRALCODE=<code>` at the end of the link (disc
 | License | AGPL-3.0 (free and open source) |
 | Image | `ghcr.io/dionatansimioni/overshoulder:latest` (amd64 and arm64, signed with cosign, with SBOM) |
 | Compose | [compose.yml](compose.yml) |
-| Website and docs | https://dionatansimioni.github.io/overshoulder/ |
+| Website and docs | https://overshoulder.dionatansimioni.com.br/ |
 | Source | https://github.com/dionatansimioni/overshoulder |
 | Logo | [app/public/icon.svg](../../app/public/icon.svg) (512×512 PNG: [icon-512.png](../../app/public/icon-512.png)) |
 | Screenshots | Run `./scripts/screenshots.sh` (files in `app/.screenshots/`) |

@@ -1,7 +1,7 @@
 // Gera as páginas de documentação do Starlight a partir dos guias do repositório, para não haver duas
 // cópias: ../docs/*.md (inglês, padrão) → src/content/docs/docs/ e ../docs/pt-BR/*.md → src/content/docs/pt-br/docs/.
 // O título sai do "# …" da primeira linha, a linha de navegação entre idiomas sai (o Starlight tem a
-// sua) e os links entre guias (install.md#x) viram endereços do site (/overshoulder/docs/install/#x).
+// sua) e os links entre guias (install.md#x) viram endereços do site (/docs/install/#x).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoDocs = path.resolve(here, '../../docs');
 const out = path.resolve(here, '../src/content/docs');
-const BASE = '/overshoulder/';
+const BASE = '/';
 const GITHUB = 'https://github.com/dionatansimioni/overshoulder/blob/main/';
 // O plano de trabalho fica no repositório, não no site
 const SKIP = new Set(['PLANO.md']);
