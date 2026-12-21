@@ -60,6 +60,7 @@ Em **Ajustes**: qualidade (até a máxima que o admin permite) e codec.
     ```bash
     google-chrome-stable --enable-features=PulseaudioLoopbackForScreenShare
     ```
+  - **Eco:** isso captura tudo o que o computador toca, inclusive a própria sala, então quem fala ouve a própria voz voltar. No Windows, o Chrome e o Edge deixam o som da sala fora da captura, mas no Linux o navegador ainda não faz isso ([o `restrictOwnAudio` só existe no Windows e no macOS](https://groups.google.com/a/chromium.org/g/blink-dev/c/5SZfg29iwPc)).
   - **Firefox:** em **Ajustes › Áudio do jogo**, clique em "Listar" e escolha o **"Monitor of …"** da sua saída de som (PipeWire/PulseAudio).
   - **Só o som do jogo**, sem o do Discord ou de outros apps: crie uma saída só para o jogo, mande o jogo para ela (no pavucontrol ou nas configurações de som) e transmita o monitor dela:
     ```bash

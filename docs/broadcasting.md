@@ -60,6 +60,7 @@ In **Settings**: quality (up to the maximum the admin allows) and codec.
     ```bash
     google-chrome-stable --enable-features=PulseaudioLoopbackForScreenShare
     ```
+  - **Echo:** this captures everything the computer plays, including the room itself, so the people talking hear their own voices come back. On Windows, Chrome and Edge leave the room's sound out of the capture, but on Linux the browser can't do that yet ([`restrictOwnAudio` ships only on Windows and macOS](https://groups.google.com/a/chromium.org/g/blink-dev/c/5SZfg29iwPc)).
   - **Firefox:** in **Settings › Game audio**, click "List" and pick your sound output's **"Monitor of …"** device (PipeWire/PulseAudio).
   - **Only the game's sound**, without Discord or other apps: create an output just for the game, send the game to it (in pavucontrol or the sound settings) and broadcast its monitor:
     ```bash
