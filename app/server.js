@@ -237,16 +237,40 @@ const MIME = {
   '.webmanifest': 'application/manifest+json',
 };
 
+// Arquivos já lidos, com um ETag do conteúdo. Com "no-cache" o navegador pergunta toda vez se o arquivo
+// mudou (uma versão nova vale na hora); sem ETag ele não tinha como provar que já tinha a versão atual e
+// baixava tudo de novo (~480 KB comprimidos a cada sala aberta). Agora, sem mudança, recebe 304 sem corpo.
+// A conferência por data e tamanho relê o arquivo se ele mudar (no desenvolvimento).
+const fileCache = new Map();
+const readCached = async (file) => {
+  const { mtimeMs, size } = await fs.stat(file);
+  const hit = fileCache.get(file);
+  if (hit && hit.mtimeMs === mtimeMs && hit.size === size) return hit;
+  const data = await fs.readFile(file);
+  const etag = `"${crypto.createHash('sha256').update(data).digest('base64url').slice(0, 22)}"`;
+  const entry = { mtimeMs, size, data, etag };
+  fileCache.set(file, entry);
+  return entry;
+};
+
+// If-None-Match aceita uma lista e a comparação fraca (W/), que outros proxies usam ao comprimir. O Caddy
+// do Overshoulder acrescenta "-zstd" ao ETag na resposta comprimida e o tira do If-None-Match na volta.
+const notModified = (req, etag) =>
+  (req.headers['if-none-match'] ?? '')
+    .split(',')
+    .map((tag) => tag.trim().replace(/^W\//, ''))
+    .some((tag) => tag === etag || tag === '*');
+
 const serveFile = async (res, file) => {
+  let entry;
   try {
-    const data = await fs.readFile(file);
-    send(res, 200, data, {
-      'Content-Type': MIME[path.extname(file)] ?? 'application/octet-stream',
-      'Cache-Control': 'no-cache',
-    });
+    entry = await readCached(file);
   } catch {
-    send(res, 404, 'Não encontrado', { 'Content-Type': 'text/plain; charset=utf-8' });
+    return send(res, 404, 'Não encontrado', { 'Content-Type': 'text/plain; charset=utf-8' });
   }
+  const headers = { 'Cache-Control': 'no-cache', ETag: entry.etag };
+  if (notModified(res.req, entry.etag)) return send(res, 304, '', headers);
+  send(res, 200, entry.data, { ...headers, 'Content-Type': MIME[path.extname(file)] ?? 'application/octet-stream' });
 };
 
 const roomExists = async (roomId) => (await rooms.listRooms([roomId])).length > 0;
